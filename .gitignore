@@ -1,0 +1,23 @@
+# Archivos de log (excepto el ejemplo)
+*.log
+!example.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node modules (si se añade en el futuro)
+node_modules/
+npm-debug.log*
+
+# Archivos temporales
+*.tmp
+*.temp

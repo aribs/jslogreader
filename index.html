@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Log Viewer</h1>
+            <div class="controls">
+                <input type="file" id="logFileInput" accept=".log,.txt,.html,.htm" />
+                <label for="logFileInput" class="btn">Cargar Log</label>
+                <button id="clearBtn" class="btn">Limpiar</button>
+                <label>
+                    <input type="checkbox" id="lineNumbersCheckbox" checked />
+                    Números de línea
+                </label>
+                <label>
+                    <input type="checkbox" id="wrapLinesCheckbox" />
+                    Ajustar líneas
+                </label>
+                <label>
+                    <input type="checkbox" id="showOnlyHighlightedCheckbox" />
+                    Solo líneas marcadas
+                </label>
+            </div>
+        </header>
+
+        <aside class="sidebar">
+            <h3>Filtros de Resaltado</h3>
+            <button id="addFilterBtn" class="btn-small" style="width: 100%; margin-bottom: 10px;">+ Agregar Filtro</button>
+            <div id="highlightersList">
+                <!-- Los highlighters se cargarán aquí dinámicamente -->
+            </div>
+
+            <h3>Estadísticas</h3>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total líneas:</span>
+                    <span id="totalLines">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Errores:</span>
+                    <span id="errorCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Warnings:</span>
+                    <span id="warnCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Info:</span>
+                    <span id="infoCount">0</span>
+                </div>
+            </div>
+        </aside>
+
+        <main>
+            <div class="toolbar">
+                <input type="text" id="searchInput" placeholder="Buscar en logs..." />
+                <button id="searchBtn" class="btn-small">Buscar</button>
+                <button id="prevBtn" class="btn-small" disabled>⬆ Anterior</button>
+                <button id="nextBtn" class="btn-small" disabled>Siguiente ⬇</button>
+                <span id="searchStatus"></span>
+            </div>
+
+            <div id="logViewer" class="log-viewer">
+                <div class="empty-state">
+                    <p>📁 Carga un archivo de log para comenzar</p>
+                    <p class="hint">Arrastra un archivo aquí o usa el botón "Cargar Log"</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para editar/crear filtros -->
+    <div id="filterModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Editar Filtro</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="filterForm">
+                <div class="form-group">
+                    <label for="filterName">Nombre:</label>
+                    <input type="text" id="filterName" required />
+                </div>
+                <div class="form-group">
+                    <label for="filterPattern">Patrón (regex):</label>
+                    <input type="text" id="filterPattern" required placeholder="\\b(KEYWORD)\\b" />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="filterBackColor">Color de fondo:</label>
+                        <input type="color" id="filterBackColor" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="filterForeColor">Color de texto:</label>
+                        <input type="color" id="filterForeColor" required />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="filterType">Tipo:</label>
+                    <select id="filterType" required>
+                        <option value="error">Error</option>
+                        <option value="warning">Warning</option>
+                        <option value="info">Info</option>
+                        <option value="debug">Debug</option>
+                        <option value="success">Success</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="filterIgnoreCase" />
+                        Ignorar mayúsculas/minúsculas
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="filterEnabled" checked />
+                        Habilitado
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" id="cancelBtn">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="highlighter.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
